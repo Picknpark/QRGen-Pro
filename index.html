@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2563eb">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="description" content="Offline-ready, zero-dependency production QR code studio with vector export, print sheets, batch ZIP, and automated decode verification.">
 <title>QR Pro Studio — Offline Vector &amp; Print QR Code Generator</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%232563eb%22/%3E%3Cpath d=%22M14 14h14v14H14zm4 4v6h6v-6zm18-4h14v14H36zm4 4v6h6v-6zM14 36h14v14H14zm4 4v6h6v-6zm18-4h6v6h-6zm8 0h6v6h-6zm-8 8h6v6h-6zm8 2h6v4h-6z%22 fill=%22%23ffffff%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%2264%22%20y2%3D%2264%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232563EB%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231E40AF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M10%2010h13v4h-9v9h-4V10zm31%200h13v13h-4v-9h-9v-4zM10%2041h4v9h9v4H10V41zm40-1h4v6h-4v-6zm-10%2010h6v4h-6v-4z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M19%2019h26v26H19V19zm4%204v18h18V23H23z%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%2227%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%220.6%22%20fill%3D%22%2306B6D4%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root {
   --bg: #f4f4f5;
@@ -91,6 +92,15 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-link {
+  display: inline-flex; align-items: center; gap: 10px; min-width: 0;
+  color: inherit; text-decoration: none; border-radius: 8px;
+  padding: 3px 6px 3px 2px; margin: -3px -6px -3px -2px;
+  cursor: pointer; transition: opacity 0.15s ease;
+}
+.brand-link:hover { opacity: 0.9; }
+.brand-link:hover .brand-title { color: var(--accent); }
+.brand-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .brand-logo { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: block; }
 .brand-title { font-size: 15px; font-weight: 650; letter-spacing: -0.02em; margin: 0; white-space: nowrap; }
 .session-pill {
@@ -245,12 +255,14 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 .inspector-col { order: 2; }
 .tab-bar {
   display: flex; align-items: center; gap: 2px; padding: 6px 14px 0;
-  border-bottom: 1px solid var(--border); overflow-x: auto;
+  border-bottom: 1px solid var(--border); overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none;
 }
+.tab-bar::-webkit-scrollbar { display: none; }
 .workspace-tab {
   display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px;
   font-size: 13px; font-weight: 500; color: var(--text-muted); white-space: nowrap;
-  border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.14s, border-color 0.14s;
+  border-bottom: 2px solid transparent; transition: color 0.14s, border-color 0.14s;
 }
 .workspace-tab:hover { color: var(--text); }
 .workspace-tab[aria-selected="true"] {
@@ -467,11 +479,22 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-group">
-        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#2563eb"/>
-          <path d="M13 13h15v15H13zm4 4v7h7v-7zm19-4h15v15H36zm4 4v7h7v-7zM13 36h15v15H13zm4 4v7h7v-7zm19-4h6v6h-6zm9 0h6v6h-6zm-9 9h6v6h-6zm9 1h6v5h-6z" fill="#ffffff"/>
+        <a id="brand-home-link" class="brand-link" href="/" title="QR Pro Studio — Home" aria-label="QR Pro Studio Home">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="qrpro-hdr-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#1E40AF"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#qrpro-hdr-bg)"/>
+          <path d="M10 10h13v4h-9v9h-4V10zm31 0h13v13h-4v-9h-9v-4zM10 41h4v9h9v4H10V41zm40-1h4v6h-4v-6zm-10 10h6v4h-6v-4z" fill="#FFFFFF"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M19 19h26v26H19V19zm4 4v18h18V23H23z" fill="#FFFFFF"/>
+          <rect x="27" y="27" width="10" height="10" fill="#FFFFFF"/>
+          <rect x="48" y="48" width="6" height="6" rx="0.6" fill="#06B6D4"/>
         </svg>
         <h1 class="brand-title">QR Pro Studio</h1>
+      </a>
         <span id="session-badge" class="session-pill mono" title="Current Session ID">#<span id="session-id-display">0000</span></span>
       </div>
 
@@ -1407,8 +1430,8 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
         setFunc(8, 8, (bits15 >>> 7) & 1);
         setFunc(7, 8, (bits15 >>> 8) & 1);
         for (let i = 9; i < 15; i++) setFunc(14 - i, 8, (bits15 >>> i) & 1);
-        for (let i = 0; i < 8; i++) setFunc(size - 1 - i, 8, (bits15 >>> i) & 1);
-        for (let i = 8; i < 15; i++) setFunc(8, size - 15 + i, (bits15 >>> i) & 1);
+        for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, (bits15 >>> i) & 1);
+        for (let i = 7; i < 15; i++) setFunc(8, size - 15 + i, (bits15 >>> i) & 1);
         setFunc(size - 8, 8, 1);
       };
       drawFormat(0);
@@ -1524,6 +1547,869 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   /* ==========================================================================
      2. ZERO-DEPENDENCY CLIENT-SIDE ZIP BUILDER (STORE + CRC-32)
      ========================================================================== */
+  const QRDecoder = (() => {
+    const EXP = new Uint8Array(512);
+    const LOG = new Uint8Array(256);
+    for (let i = 0, x = 1; i < 255; i++) {
+      EXP[i] = x; EXP[i + 255] = x; LOG[x] = i;
+      x <<= 1; if (x & 0x100) x ^= 0x11d;
+    }
+    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+    const gfInv = (a) => EXP[255 - LOG[a]];
+
+    const EC_PER_BLOCK = [
+      [0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+      [0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
+      [0,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+      [0,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]
+    ];
+    const NUM_BLOCKS = [
+      [0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
+      [0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
+      [0,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
+      [0,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]
+    ];
+    // Format info table: 5-bit data (2-bit ecc + 3-bit mask) -> 15-bit masked codeword
+    const FORMAT_TABLE = [];
+    for (let data = 0; data < 32; data++) {
+      let rem = data << 10;
+      for (let i = 14; i >= 10; i--) {
+        if ((rem >>> i) & 1) rem ^= (0x537 << (i - 10));
+      }
+      FORMAT_TABLE.push(((data << 10) | rem) ^ 0x5412);
+    }
+    const FORMAT_TO_ECL = [1, 0, 3, 2]; // format bits 00=M(1), 01=L(0), 10=H(3), 11=Q(2)
+
+    // Version info table for v = 7..40 (18-bit BCH(18,6))
+    const VERSION_TABLE = new Int32Array(41);
+    for (let v = 7; v <= 40; v++) {
+      let rem = v << 12;
+      for (let i = 17; i >= 12; i--) {
+        if ((rem >>> i) & 1) rem ^= (0x1f25 << (i - 12));
+      }
+      VERSION_TABLE[v] = (v << 12) | rem;
+    }
+
+    function popcount(x) {
+      x = x - ((x >>> 1) & 0x55555555);
+      x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
+      return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+    }
+
+    function alignmentPositions(ver) {
+      if (ver === 1) return [];
+      const count = Math.floor(ver / 7) + 2;
+      const step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (count * 2 - 2)) * 2;
+      const pos = [6];
+      for (let p = ver * 4 + 10; pos.length < count; p -= step) pos.splice(1, 0, p);
+      return pos;
+    }
+
+    function numRawDataModules(ver) {
+      let res = (16 * ver + 128) * ver + 64;
+      if (ver >= 2) {
+        const align = Math.floor(ver / 7) + 2;
+        res -= (25 * align - 10) * align - 55;
+        if (ver >= 7) res -= 36;
+      }
+      return res;
+    }
+
+    // Convert RGBA to grayscale (alpha composited on white)
+    function toGrayscale(rgba, w, h) {
+      const gray = new Uint8Array(w * h);
+      for (let i = 0, j = 0; i < gray.length; i++, j += 4) {
+        const a = rgba[j + 3];
+        let lum = (rgba[j] * 77 + rgba[j + 1] * 150 + rgba[j + 2] * 29) >> 8;
+        if (a < 255) lum = Math.round((lum * a + 255 * (255 - a)) / 255);
+        gray[i] = lum;
+      }
+      return gray;
+    }
+
+    // Global Otsu binarization
+    function binarizeOtsu(gray, w, h, invert) {
+      const hist = new Int32Array(256);
+      for (let i = 0; i < gray.length; i++) hist[gray[i]]++;
+      const total = gray.length;
+      let sum = 0;
+      for (let t = 0; t < 256; t++) sum += t * hist[t];
+      let sumB = 0, wB = 0, maxVar = -1, thresh = 128;
+      for (let t = 0; t < 256; t++) {
+        wB += hist[t];
+        if (wB === 0) continue;
+        const wF = total - wB;
+        if (wF === 0) break;
+        sumB += t * hist[t];
+        const mB = sumB / wB;
+        const mF = (sum - sumB) / wF;
+        const v = wB * wF * (mB - mF) * (mB - mF);
+        if (v > maxVar) { maxVar = v; thresh = t; }
+      }
+      const bin = new Uint8Array(total);
+      if (invert) {
+        for (let i = 0; i < total; i++) bin[i] = gray[i] > thresh ? 1 : 0;
+      } else {
+        for (let i = 0; i < total; i++) bin[i] = gray[i] <= thresh ? 1 : 0;
+      }
+      return bin;
+    }
+
+    // Fast integral-image adaptive binarization
+    function binarizeAdaptive(gray, w, h, invert) {
+      const integral = new Float64Array((w + 1) * (h + 1));
+      const stride = w + 1;
+      for (let y = 0; y < h; y++) {
+        let rowSum = 0;
+        const gRow = y * w, iRow = (y + 1) * stride, prevRow = y * stride;
+        for (let x = 0; x < w; x++) {
+          rowSum += gray[gRow + x];
+          integral[iRow + x + 1] = integral[prevRow + x + 1] + rowSum;
+        }
+      }
+      const radius = Math.max(8, Math.min(40, Math.floor(Math.min(w, h) / 10)));
+      const bin = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) {
+        const y0 = Math.max(0, y - radius), y1 = Math.min(h - 1, y + radius);
+        const r0 = y0 * stride, r1 = (y1 + 1) * stride, gRow = y * w;
+        for (let x = 0; x < w; x++) {
+          const x0 = Math.max(0, x - radius), x1 = Math.min(w - 1, x + radius);
+          const area = (x1 - x0 + 1) * (y1 - y0 + 1);
+          const mean = (integral[r1 + x1 + 1] - integral[r0 + x1 + 1] - integral[r1 + x0] + integral[r0 + x0]) / area;
+          const val = gray[gRow + x];
+          bin[gRow + x] = invert ? (val > mean + 6 ? 1 : 0) : (val < mean - 6 ? 1 : 0);
+        }
+      }
+      return bin;
+    }
+
+    function checkRatio(counts) {
+      let total = 0;
+      for (let i = 0; i < 5; i++) {
+        if (counts[i] === 0) return false;
+        total += counts[i];
+      }
+      if (total < 7) return false;
+      const mod = total / 7;
+      const tol = mod * 0.55;
+      return (
+        Math.abs(counts[0] - mod) < tol &&
+        Math.abs(counts[1] - mod) < tol &&
+        Math.abs(counts[2] - 3 * mod) < 3 * tol &&
+        Math.abs(counts[3] - mod) < tol &&
+        Math.abs(counts[4] - mod) < tol
+      );
+    }
+
+    function crossCheckVertical(bin, w, h, startY, centerX, maxCount, origTotal) {
+      const c = [0, 0, 0, 0, 0];
+      let y = startY;
+      while (y >= 0 && bin[y * w + centerX]) { c[2]++; y--; }
+      if (y < 0) return NaN;
+      while (y >= 0 && !bin[y * w + centerX] && c[1] <= maxCount) { c[1]++; y--; }
+      if (y < 0 || c[1] > maxCount) return NaN;
+      while (y >= 0 && bin[y * w + centerX] && c[0] <= maxCount) { c[0]++; y--; }
+      if (c[0] > maxCount) return NaN;
+
+      y = startY + 1;
+      while (y < h && bin[y * w + centerX]) { c[2]++; y++; }
+      if (y >= h) return NaN;
+      while (y < h && !bin[y * w + centerX] && c[3] <= maxCount) { c[3]++; y++; }
+      if (y >= h || c[3] > maxCount) return NaN;
+      while (y < h && bin[y * w + centerX] && c[4] <= maxCount) { c[4]++; y++; }
+      if (c[4] > maxCount) return NaN;
+
+      const total = c[0] + c[1] + c[2] + c[3] + c[4];
+      if (5 * Math.abs(total - origTotal) >= 2 * origTotal) return NaN;
+      return checkRatio(c) ? (y - c[4] - c[3] - c[2] / 2) : NaN;
+    }
+
+    function crossCheckHorizontal(bin, w, h, startX, centerY, maxCount, origTotal) {
+      const c = [0, 0, 0, 0, 0];
+      const row = centerY * w;
+      let x = startX;
+      while (x >= 0 && bin[row + x]) { c[2]++; x--; }
+      if (x < 0) return NaN;
+      while (x >= 0 && !bin[row + x] && c[1] <= maxCount) { c[1]++; x--; }
+      if (x < 0 || c[1] > maxCount) return NaN;
+      while (x >= 0 && bin[row + x] && c[0] <= maxCount) { c[0]++; x--; }
+      if (c[0] > maxCount) return NaN;
+
+      x = startX + 1;
+      while (x < w && bin[row + x]) { c[2]++; x++; }
+      if (x >= w) return NaN;
+      while (x < w && !bin[row + x] && c[3] <= maxCount) { c[3]++; x++; }
+      if (x >= w || c[3] > maxCount) return NaN;
+      while (x < w && bin[row + x] && c[4] <= maxCount) { c[4]++; x++; }
+      if (c[4] > maxCount) return NaN;
+
+      const total = c[0] + c[1] + c[2] + c[3] + c[4];
+      if (5 * Math.abs(total - origTotal) >= 2 * origTotal) return NaN;
+      return checkRatio(c) ? (x - c[4] - c[3] - c[2] / 2) : NaN;
+    }
+
+    function findFinderPatterns(bin, w, h) {
+      const candidates = [];
+      const skip = Math.max(1, Math.floor((3 * h) / (4 * 97)));
+
+      const handlePossibleCenter = (counts, y, endX) => {
+        const total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4];
+        let cx = endX - counts[4] - counts[3] - counts[2] / 2;
+        const cy = crossCheckVertical(bin, w, h, y, Math.floor(cx), counts[2], total);
+        if (isNaN(cy)) return;
+        cx = crossCheckHorizontal(bin, w, h, Math.floor(cx), Math.floor(cy), counts[2], total);
+        if (isNaN(cx)) return;
+        const mod = total / 7;
+        for (const p of candidates) {
+          if (Math.abs(cy - p.y) <= mod && Math.abs(cx - p.x) <= mod) {
+            const diff = Math.abs(mod - p.mod);
+            if (diff <= 1 || diff <= p.mod) {
+              const n = p.count + 1;
+              p.x = (p.count * p.x + cx) / n;
+              p.y = (p.count * p.y + cy) / n;
+              p.mod = (p.count * p.mod + mod) / n;
+              p.count = n;
+              return;
+            }
+          }
+        }
+        candidates.push({ x: cx, y: cy, mod, count: 1 });
+      };
+
+      for (let y = skip - 1; y < h; y += skip) {
+        const c = [0, 0, 0, 0, 0];
+        let state = 0;
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+          if (bin[row + x]) {
+            if (state & 1) state++;
+            c[state]++;
+          } else {
+            if ((state & 1) === 0) {
+              if (state === 4) {
+                if (checkRatio(c)) {
+                  handlePossibleCenter(c, y, x);
+                  c[0] = c[2]; c[1] = c[3]; c[2] = c[4]; c[3] = 1; c[4] = 0;
+                  state = 3;
+                } else {
+                  c[0] = c[2]; c[1] = c[3]; c[2] = c[4]; c[3] = 1; c[4] = 0;
+                  state = 3;
+                }
+              } else {
+                state++;
+                c[state]++;
+              }
+            } else {
+              c[state]++;
+            }
+          }
+        }
+        if (checkRatio(c)) handlePossibleCenter(c, y, w);
+      }
+
+      if (candidates.length < 3) return null;
+      candidates.sort((a, b) => b.count - a.count);
+      // Pick best 3 with consistent module size
+      const top = candidates.slice(0, Math.min(8, candidates.length));
+      let bestTriple = null, bestScore = Infinity;
+      for (let i = 0; i < top.length; i++) {
+        for (let j = i + 1; j < top.length; j++) {
+          for (let k = j + 1; k < top.length; k++) {
+            const pts = [top[i], top[j], top[k]];
+            const avgMod = (pts[0].mod + pts[1].mod + pts[2].mod) / 3;
+            const modVar = pts.reduce((s, p) => s + Math.abs(p.mod - avgMod), 0) / avgMod;
+            if (modVar > 0.6) continue;
+            const d01 = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            const d12 = Math.hypot(pts[1].x - pts[2].x, pts[1].y - pts[2].y);
+            const d02 = Math.hypot(pts[0].x - pts[2].x, pts[0].y - pts[2].y);
+            const sides = [d01, d12, d02].sort((a, b) => a - b);
+            if (sides[0] < avgMod * 10) continue;
+            // Right isosceles triangle check: sides[0] ~ sides[1], sides[2] ~ sqrt(2)*sides[0]
+            const legRatio = Math.abs(sides[1] - sides[0]) / sides[1];
+            const hypRatio = Math.abs(sides[2] - Math.SQRT2 * (sides[0] + sides[1]) / 2) / sides[2];
+            const score = legRatio * 2 + hypRatio * 2 + modVar - Math.log(pts[0].count + pts[1].count + pts[2].count) * 0.05;
+            if (score < bestScore && legRatio < 0.35 && hypRatio < 0.35) {
+              bestScore = score;
+              bestTriple = pts;
+            }
+          }
+        }
+      }
+      if (!bestTriple) return null;
+
+      // Order as [TL, TR, BL]
+      const [p0, p1, p2] = bestTriple;
+      const d01 = Math.hypot(p0.x - p1.x, p0.y - p1.y);
+      const d12 = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+      const d02 = Math.hypot(p0.x - p2.x, p0.y - p2.y);
+      let tl, a, b;
+      if (d12 >= d01 && d12 >= d02) { tl = p0; a = p1; b = p2; }
+      else if (d02 >= d01 && d02 >= d12) { tl = p1; a = p0; b = p2; }
+      else { tl = p2; a = p0; b = p1; }
+      // Cross product (a - tl) x (b - tl) > 0 => a is TR, b is BL (in screen coords where y grows down)
+      const cross = (a.x - tl.x) * (b.y - tl.y) - (a.y - tl.y) * (b.x - tl.x);
+      const tr = cross > 0 ? a : b;
+      const bl = cross > 0 ? b : a;
+      return { tl, tr, bl };
+    }
+
+    // Solve 8x8 homography mapping 4 source points -> 4 dest points
+    function computeHomography(src, dst) {
+      const A = [];
+      const B = [];
+      for (let i = 0; i < 4; i++) {
+        const [x, y] = src[i], [u, v] = dst[i];
+        A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u);
+        A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v);
+      }
+      // Gaussian elimination with partial pivoting
+      const n = 8;
+      for (let col = 0; col < n; col++) {
+        let pivot = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(A[r][col]) > Math.abs(A[pivot][col])) pivot = r;
+        }
+        [A[col], A[pivot]] = [A[pivot], A[col]];
+        [B[col], B[pivot]] = [B[pivot], B[col]];
+        const diag = A[col][col];
+        if (Math.abs(diag) < 1e-12) return null;
+        for (let j = col; j < n; j++) A[col][j] /= diag;
+        B[col] /= diag;
+        for (let r = 0; r < n; r++) {
+          if (r === col) continue;
+          const factor = A[r][col];
+          for (let j = col; j < n; j++) A[r][j] -= factor * A[col][j];
+          B[r] -= factor * B[col];
+        }
+      }
+      return [B[0], B[1], B[2], B[3], B[4], B[5], B[6], B[7], 1];
+    }
+
+    function findAlignmentPattern(bin, w, h, estX, estY, mod) {
+      const searchR = Math.max(8, Math.round(mod * 5));
+      const x0 = Math.max(0, Math.round(estX - searchR)), x1 = Math.min(w - 1, Math.round(estX + searchR));
+      const y0 = Math.max(0, Math.round(estY - searchR)), y1 = Math.min(h - 1, Math.round(estY + searchR));
+      let best = null, bestDist = Infinity;
+      for (let y = y0; y <= y1; y++) {
+        const row = y * w;
+        const c = [0, 0, 0];
+        let st = 0;
+        for (let x = x0; x <= x1; x++) {
+          if (bin[row + x]) {
+            if (st === 1) st = 2;
+            if (st === 0 || st === 2) c[st]++;
+          } else {
+            if (st === 0) { if (c[0] > 0) { st = 1; c[1] = 1; } }
+            else if (st === 1) c[1]++;
+            else {
+              // Check 1:1:1 dark:light:dark (center dark = c[0]? No, alignment is dark-light-dark-light-dark, inner 3 is light-dark-light -> wait: dark(1):light(1):dark(1)!)
+              const t = c[0] + c[1] + c[2];
+              const m = t / 3;
+              if (Math.abs(m - mod) < mod * 0.6 && Math.abs(c[0] - m) < m * 0.6 && Math.abs(c[1] - m) < m * 0.6 && Math.abs(c[2] - m) < m * 0.6) {
+                // Center of the alignment pattern is at the middle dark? Wait: alignment pattern is 5x5: D L D L D
+                // So x - c[2] - c[1] - c[0]/2 is left dark; wait: let's check light-dark-light centered on dark!
+              }
+              c[0] = c[2]; c[1] = 1; c[2] = 0; st = 1;
+            }
+          }
+        }
+      }
+      // Cleaner: scan for light(1):dark(1):light(1) inside dark outer border (5x5 alignment pattern)
+      for (let y = y0; y <= y1; y++) {
+        const row = y * w;
+        const c = [0, 0, 0]; // [light, dark, light]
+        let st = 0;
+        for (let x = x0; x <= x1; x++) {
+          const dark = bin[row + x];
+          if (!dark) {
+            if (st === 1) st = 2;
+            c[st]++;
+          } else {
+            if (st === 0) { if (c[0] > 0) { st = 1; c[1] = 1; } }
+            else if (st === 1) c[1]++;
+            else {
+              const m = (c[0] + c[1] + c[2]) / 3;
+              if (c[0] > 0 && c[1] > 0 && c[2] > 0 &&
+                  Math.abs(m - mod) < mod * 0.65 &&
+                  Math.abs(c[0] - m) < m * 0.65 &&
+                  Math.abs(c[1] - m) < m * 0.65 &&
+                  Math.abs(c[2] - m) < m * 0.65) {
+                const cx = x - c[2] - c[1] / 2;
+                // Vertical check for light-dark-light at cx
+                const ix = Math.round(cx);
+                let vc1 = 0, vc0 = 0, vc2 = 0;
+                let yy = y;
+                while (yy >= y0 && bin[yy * w + ix]) { vc1++; yy--; }
+                while (yy >= y0 && !bin[yy * w + ix] && vc0 <= mod * 2.5) { vc0++; yy--; }
+                let y2 = y + 1;
+                while (y2 <= y1 && bin[y2 * w + ix]) { vc1++; y2++; }
+                while (y2 <= y1 && !bin[y2 * w + ix] && vc2 <= mod * 2.5) { vc2++; y2++; }
+                const vm = (vc0 + vc1 + vc2) / 3;
+                if (vc0 > 0 && vc1 > 0 && vc2 > 0 &&
+                    Math.abs(vm - mod) < mod * 0.65 &&
+                    Math.abs(vc0 - vm) < vm * 0.65 &&
+                    Math.abs(vc1 - vm) < vm * 0.65 &&
+                    Math.abs(vc2 - vm) < vm * 0.65) {
+                  const cy = y2 - vc2 - vc1 / 2;
+                  const d = Math.hypot(cx - estX, cy - estY);
+                  if (d < bestDist) { bestDist = d; best = { x: cx, y: cy }; }
+                }
+              }
+              c[0] = c[2]; c[1] = 1; c[2] = 0; st = 1;
+            }
+          }
+        }
+      }
+      return best;
+    }
+
+    function sampleGrid(bin, w, h, H, dim) {
+      const mat = new Uint8Array(dim * dim);
+      for (let y = 0; y < dim; y++) {
+        const py = y + 0.5;
+        for (let x = 0; x < dim; x++) {
+          const px = x + 0.5;
+          const denom = H[6] * px + H[7] * py + H[8];
+          const ix = Math.round((H[0] * px + H[1] * py + H[2]) / denom);
+          const iy = Math.round((H[3] * px + H[4] * py + H[5]) / denom);
+          if (ix >= 0 && ix < w && iy >= 0 && iy < h) {
+            mat[y * dim + x] = bin[iy * w + ix];
+          }
+        }
+      }
+      return mat;
+    }
+
+    function decodeFormatInfo(mat, dim) {
+      // Copy 1: around top-left finder (bit 0 at (8,0) .. bit 14 at (0,8))
+      let f1 = 0;
+      for (let i = 0; i <= 5; i++) f1 |= (mat[8 * dim + i] << i);
+      f1 |= (mat[8 * dim + 7] << 6);
+      f1 |= (mat[8 * dim + 8] << 7);
+      f1 |= (mat[7 * dim + 8] << 8);
+      for (let i = 9; i < 15; i++) f1 |= (mat[(14 - i) * dim + 8] << i);
+
+      // Copy 2: bottom-left vertical (bits 0..6) + top-right horizontal (bits 7..14)
+      let f2 = 0;
+      for (let i = 0; i < 7; i++) f2 |= (mat[(dim - 1 - i) * dim + 8] << i);
+      for (let i = 7; i < 15; i++) f2 |= (mat[8 * dim + (dim - 15 + i)] << i);
+
+      let bestIdx = -1, bestDist = 4;
+      for (let i = 0; i < 32; i++) {
+        const code = FORMAT_TABLE[i];
+        const d1 = popcount(f1 ^ code);
+        const d2 = popcount(f2 ^ code);
+        const d = Math.min(d1, d2);
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
+      }
+      if (bestIdx < 0) return null;
+      return {
+        eclIdx: FORMAT_TO_ECL[(bestIdx >>> 3) & 3],
+        mask: bestIdx & 7
+      };
+    }
+
+    function decodeVersionInfo(mat, dim) {
+      let v1 = 0, v2 = 0;
+      for (let i = 0; i < 18; i++) {
+        const a = dim - 11 + (i % 3);
+        const b = Math.floor(i / 3);
+        v1 |= (mat[a * dim + b] << i);
+        v2 |= (mat[b * dim + a] << i);
+      }
+      let bestV = -1, bestDist = 4;
+      for (let v = 7; v <= 40; v++) {
+        const d = Math.min(popcount(v1 ^ VERSION_TABLE[v]), popcount(v2 ^ VERSION_TABLE[v]));
+        if (d < bestDist) { bestDist = d; bestV = v; }
+      }
+      return bestV;
+    }
+
+    function buildFunctionMask(ver, dim) {
+      const fn = new Uint8Array(dim * dim);
+      const mark = (x0, y0, x1, y1) => {
+        for (let y = Math.max(0, y0); y <= Math.min(dim - 1, y1); y++) {
+          for (let x = Math.max(0, x0); x <= Math.min(dim - 1, x1); x++) fn[y * dim + x] = 1;
+        }
+      };
+      mark(0, 0, 8, 8);
+      mark(dim - 8, 0, dim - 1, 8);
+      mark(0, dim - 8, 8, dim - 1);
+      for (let i = 0; i < dim; i++) { fn[6 * dim + i] = 1; fn[i * dim + 6] = 1; }
+      const aligns = alignmentPositions(ver);
+      for (let i = 0; i < aligns.length; i++) {
+        for (let j = 0; j < aligns.length; j++) {
+          if ((i === 0 && j === 0) || (i === 0 && j === aligns.length - 1) || (i === aligns.length - 1 && j === 0)) continue;
+          mark(aligns[j] - 2, aligns[i] - 2, aligns[j] + 2, aligns[i] + 2);
+        }
+      }
+      if (ver >= 7) {
+        mark(dim - 11, 0, dim - 9, 5);
+        mark(0, dim - 11, 5, dim - 9);
+      }
+      return fn;
+    }
+
+    function maskBit(mask, r, c) {
+      switch (mask) {
+        case 0: return ((r + c) & 1) === 0;
+        case 1: return (r & 1) === 0;
+        case 2: return c % 3 === 0;
+        case 3: return (r + c) % 3 === 0;
+        case 4: return (((r >> 1) + Math.floor(c / 3)) & 1) === 0;
+        case 5: return ((r * c) & 1) + ((r * c) % 3) === 0;
+        case 6: return ((((r * c) & 1) + ((r * c) % 3)) & 1) === 0;
+        case 7: return ((((r + c) & 1) + ((r * c) % 3)) & 1) === 0;
+        default: return false;
+      }
+    }
+
+    // Reed-Solomon error correction (Euclidean algorithm + Chien + Forney)
+    function polyEval(p, x) {
+      let y = 0;
+      for (let i = p.length - 1; i >= 0; i--) y = gfMul(y, x) ^ p[i];
+      return y;
+    }
+    function polyMul(a, b) {
+      const r = new Uint8Array(a.length + b.length - 1);
+      for (let i = 0; i < a.length; i++) {
+        if (!a[i]) continue;
+        for (let j = 0; j < b.length; j++) r[i + j] ^= gfMul(a[i], b[j]);
+      }
+      return r;
+    }
+    function rsCorrect(block, ecLen) {
+      const n = block.length;
+      const S = new Uint8Array(ecLen);
+      let hasErr = false;
+      for (let i = 0; i < ecLen; i++) {
+        let s = 0;
+        const root = EXP[i];
+        for (let j = 0; j < n; j++) s = gfMul(s, root) ^ block[j];
+        S[i] = s;
+        if (s !== 0) hasErr = true;
+      }
+      if (!hasErr) return true;
+
+      // Berlekamp-Massey for error locator polynomial sigma (sigma[0] = 1)
+      let C = new Uint8Array([1]);
+      let B = new Uint8Array([1]);
+      let L = 0, m = 1, b = 1;
+      for (let k = 0; k < ecLen; k++) {
+        let d = S[k];
+        for (let i = 1; i <= L; i++) d ^= gfMul(C[i], S[k - i]);
+        if (d === 0) {
+          m++;
+        } else {
+          const T = C.slice();
+          const coef = gfMul(d, gfInv(b));
+          const newLen = Math.max(C.length, B.length + m);
+          const nextC = new Uint8Array(newLen);
+          nextC.set(C);
+          for (let i = 0; i < B.length; i++) nextC[i + m] ^= gfMul(coef, B[i]);
+          C = nextC;
+          if (2 * L <= k) {
+            L = k + 1 - L;
+            B = T;
+            b = d;
+            m = 1;
+          } else {
+            m++;
+          }
+        }
+      }
+      if (L > (ecLen >> 1)) return false;
+
+      // Chien search for error locations
+      const errPos = [];
+      const errX = [];
+      for (let i = 0; i < n; i++) {
+        // Evaluate C at alpha^{-i} = EXP[255 - i] (when i=0, alpha^0=1)
+        const xInv = i === 0 ? 1 : EXP[255 - (i % 255)];
+        if (polyEval(C, xInv) === 0) {
+          errPos.push(n - 1 - i);
+          errX.push(EXP[i % 255]);
+        }
+      }
+      if (errPos.length !== L) return false;
+
+      // Error evaluator polynomial Omega(x) = (S(x) * C(x)) mod x^ecLen
+      const fullOmega = polyMul(S, C);
+      const omega = fullOmega.slice(0, ecLen);
+
+      // Formal derivative of C(x) in GF(2^m): odd terms shifted down by 1
+      const cPrime = new Uint8Array(Math.max(1, C.length - 1));
+      for (let i = 1; i < C.length; i += 2) cPrime[i - 1] = C[i];
+
+      // Forney's algorithm
+      for (let i = 0; i < L; i++) {
+        const x = errX[i];
+        const xInv = gfInv(x);
+        const num = gfMul(x, polyEval(omega, xInv));
+        const den = polyEval(cPrime, xInv);
+        if (den === 0) return false;
+        block[errPos[i]] ^= gfMul(num, gfInv(den));
+      }
+
+      // Re-verify syndromes are 0
+      for (let i = 0; i < ecLen; i++) {
+        let s = 0;
+        const root = EXP[i];
+        for (let j = 0; j < n; j++) s = gfMul(s, root) ^ block[j];
+        if (s !== 0) return false;
+      }
+      return true;
+    }
+
+    function decodeBitStream(dataBytes, ver) {
+      let bitPos = 0;
+      const totalBits = dataBytes.length * 8;
+      const readBits = (n) => {
+        if (bitPos + n > totalBits) return -1;
+        let val = 0;
+        for (let i = 0; i < n; i++) {
+          val = (val << 1) | ((dataBytes[bitPos >> 3] >>> (7 - (bitPos & 7))) & 1);
+          bitPos++;
+        }
+        return val;
+      };
+      const ccLen = (mode) => {
+        const idx = ver < 10 ? 0 : ver < 27 ? 1 : 2;
+        if (mode === 1) return [10, 12, 14][idx];
+        if (mode === 2) return [9, 11, 13][idx];
+        if (mode === 4) return [8, 16, 16][idx];
+        if (mode === 8) return [8, 10, 12][idx];
+        return 0;
+      };
+      const ALNUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+      const chunks = [];
+      const utf8 = new TextDecoder('utf-8', { fatal: false });
+
+      while (bitPos + 4 <= totalBits) {
+        const mode = readBits(4);
+        if (mode <= 0) break;
+        if (mode === 7) {
+          // ECI mode: read ECI assignment number and continue
+          const b1 = readBits(8);
+          if (b1 < 0) return null;
+          if ((b1 & 0xc0) === 0x80) readBits(8);
+          else if ((b1 & 0xe0) === 0xc0) readBits(16);
+          continue;
+        }
+        if (mode === 3) {
+          // Structured append: skip 16 bits
+          readBits(16);
+          continue;
+        }
+        if (mode === 5 || mode === 9) continue; // FNC1
+        const count = readBits(ccLen(mode));
+        if (count < 0) return null;
+
+        if (mode === 1) {
+          let rem = count, s = '';
+          while (rem >= 3) {
+            const v = readBits(10); if (v < 0 || v >= 1000) return null;
+            s += String(v).padStart(3, '0'); rem -= 3;
+          }
+          if (rem === 2) {
+            const v = readBits(7); if (v < 0 || v >= 100) return null;
+            s += String(v).padStart(2, '0');
+          } else if (rem === 1) {
+            const v = readBits(4); if (v < 0 || v >= 10) return null;
+            s += String(v);
+          }
+          chunks.push(s);
+        } else if (mode === 2) {
+          let rem = count, s = '';
+          while (rem >= 2) {
+            const v = readBits(11); if (v < 0 || v >= 2025) return null;
+            s += ALNUM[Math.floor(v / 45)] + ALNUM[v % 45]; rem -= 2;
+          }
+          if (rem === 1) {
+            const v = readBits(6); if (v < 0 || v >= 45) return null;
+            s += ALNUM[v];
+          }
+          chunks.push(s);
+        } else if (mode === 4) {
+          const bytes = new Uint8Array(count);
+          for (let i = 0; i < count; i++) {
+            const b = readBits(8); if (b < 0) return null;
+            bytes[i] = b;
+          }
+          chunks.push(utf8.decode(bytes));
+        } else if (mode === 8) {
+          const bytes = [];
+          for (let i = 0; i < count; i++) {
+            const v = readBits(13); if (v < 0) return null;
+            let assembled = (Math.floor(v / 0xc0) << 8) | (v % 0xc0);
+            assembled += assembled < 0x1f00 ? 0x8140 : 0xc140;
+            bytes.push(assembled >> 8, assembled & 0xff);
+          }
+          try { chunks.push(new TextDecoder('shift-jis').decode(new Uint8Array(bytes))); }
+          catch { chunks.push(utf8.decode(new Uint8Array(bytes))); }
+        } else {
+          return null;
+        }
+      }
+      const result = chunks.join('');
+      return result.length ? result : null;
+    }
+
+    function decodeMatrix(mat, dim) {
+      let ver = Math.round((dim - 17) / 4);
+      if (ver < 1 || ver > 40 || 4 * ver + 17 !== dim) return null;
+      if (ver >= 7) {
+        const decV = decodeVersionInfo(mat, dim);
+        if (decV >= 7 && decV <= 40 && 4 * decV + 17 === dim) ver = decV;
+      }
+      const fmt = decodeFormatInfo(mat, dim);
+      if (!fmt) return null;
+
+      const fn = buildFunctionMask(ver, dim);
+      const totalCodewords = Math.floor(numRawDataModules(ver) / 8);
+      const raw = new Uint8Array(totalCodewords);
+      let cwIdx = 0, bitBuf = 0, bitCnt = 0;
+      let upward = true;
+      for (let right = dim - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let i = 0; i < dim; i++) {
+          const r = upward ? (dim - 1 - i) : i;
+          for (let j = 0; j < 2; j++) {
+            const c = right - j;
+            if (!fn[r * dim + c]) {
+              const bit = mat[r * dim + c] ^ (maskBit(fmt.mask, r, c) ? 1 : 0);
+              bitBuf = (bitBuf << 1) | bit;
+              if (++bitCnt === 8) {
+                if (cwIdx < totalCodewords) raw[cwIdx++] = bitBuf;
+                bitBuf = 0; bitCnt = 0;
+              }
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      const ecLen = EC_PER_BLOCK[fmt.eclIdx][ver];
+      const numBlocks = NUM_BLOCKS[fmt.eclIdx][ver];
+      const shortBlockLen = Math.floor(totalCodewords / numBlocks);
+      const numLongBlocks = totalCodewords % numBlocks;
+      const numShortBlocks = numBlocks - numLongBlocks;
+      const shortDataLen = shortBlockLen - ecLen;
+
+      const blocks = [];
+      for (let b = 0; b < numBlocks; b++) {
+        blocks.push(new Uint8Array(shortBlockLen + (b >= numShortBlocks ? 1 : 0)));
+      }
+      let idx = 0;
+      for (let i = 0; i < shortDataLen; i++) {
+        for (let b = 0; b < numBlocks; b++) blocks[b][i] = raw[idx++];
+      }
+      for (let b = numShortBlocks; b < numBlocks; b++) blocks[b][shortDataLen] = raw[idx++];
+      for (let i = 0; i < ecLen; i++) {
+        for (let b = 0; b < numBlocks; b++) {
+          const off = b >= numShortBlocks ? shortDataLen + 1 : shortDataLen;
+          blocks[b][off + i] = raw[idx++];
+        }
+      }
+
+      const totalDataLen = totalCodewords - ecLen * numBlocks;
+      const dataBytes = new Uint8Array(totalDataLen);
+      let dPos = 0;
+      for (let b = 0; b < numBlocks; b++) {
+        if (!rsCorrect(blocks[b], ecLen)) return null;
+        const dLen = blocks[b].length - ecLen;
+        dataBytes.set(blocks[b].subarray(0, dLen), dPos);
+        dPos += dLen;
+      }
+      return decodeBitStream(dataBytes, ver);
+    }
+
+    function tryDecodeBinary(bin, w, h) {
+      const fp = findFinderPatterns(bin, w, h);
+      if (!fp) return null;
+      const { tl, tr, bl } = fp;
+      const mod = (tl.mod + tr.mod + bl.mod) / 3;
+      const distTop = Math.hypot(tr.x - tl.x, tr.y - tl.y);
+      const distLeft = Math.hypot(bl.x - tl.x, bl.y - tl.y);
+      const rawDim = Math.round(((distTop + distLeft) / (2 * mod))) + 7;
+      const baseVer = Math.max(1, Math.min(40, Math.round((rawDim - 17) / 4)));
+
+      // Try baseVer, then baseVer±1 in case of slight module-size estimation drift
+      const candidateVers = [baseVer];
+      if (baseVer > 1) candidateVers.push(baseVer - 1);
+      if (baseVer < 40) candidateVers.push(baseVer + 1);
+
+      for (const ver of candidateVers) {
+        const dim = 4 * ver + 17;
+        const brEst = { x: tr.x - tl.x + bl.x, y: tr.y - tl.y + bl.y };
+
+        // Try with alignment pattern first for ver >= 2
+        if (ver >= 2) {
+          const alignCoord = dim - 6.5;
+          const frac = (dim - 10) / (dim - 7);
+          const aEstX = tl.x + (tr.x - tl.x) * frac + (bl.x - tl.x) * frac;
+          const aEstY = tl.y + (tr.y - tl.y) * frac + (bl.y - tl.y) * frac;
+          const align = findAlignmentPattern(bin, w, h, aEstX, aEstY, mod);
+          if (align) {
+            const H = computeHomography(
+              [[3.5, 3.5], [dim - 3.5, 3.5], [3.5, dim - 3.5], [alignCoord, alignCoord]],
+              [[tl.x, tl.y], [tr.x, tr.y], [bl.x, bl.y], [align.x, align.y]]
+            );
+            if (H) {
+              const text = decodeMatrix(sampleGrid(bin, w, h, H, dim), dim);
+              if (text !== null) return text;
+            }
+          }
+        }
+
+        // Affine fallback (also primary for Version 1)
+        const H = computeHomography(
+          [[3.5, 3.5], [dim - 3.5, 3.5], [3.5, dim - 3.5], [dim - 3.5, dim - 3.5]],
+          [[tl.x, tl.y], [tr.x, tr.y], [bl.x, bl.y], [brEst.x, brEst.y]]
+        );
+        if (H) {
+          const text = decodeMatrix(sampleGrid(bin, w, h, H, dim), dim);
+          if (text !== null) return text;
+        }
+      }
+      return null;
+    }
+
+    function decodeImageData(rgba, w, h) {
+      if (!rgba || w < 21 || h < 21) return null;
+      const gray = toGrayscale(rgba, w, h);
+      // 1. Otsu normal (fastest & cleanest for digital PNG/SVG/screenshots)
+      let res = tryDecodeBinary(binarizeOtsu(gray, w, h, false), w, h);
+      if (res !== null) return res;
+      // 2. Adaptive normal (handles uneven lighting / camera photos / gradients)
+      res = tryDecodeBinary(binarizeAdaptive(gray, w, h, false), w, h);
+      if (res !== null) return res;
+      // 3. Otsu inverted (handles light-on-dark QR codes)
+      res = tryDecodeBinary(binarizeOtsu(gray, w, h, true), w, h);
+      if (res !== null) return res;
+      // 4. Adaptive inverted
+      return tryDecodeBinary(binarizeAdaptive(gray, w, h, true), w, h);
+    }
+
+    return { decodeImageData };
+  })();
+
+  async function decodeQRFromCanvas(canvas) {
+    // 1. Try native BarcodeDetector first when supported by the browser/OS
+    if ('BarcodeDetector' in window) {
+      try {
+        const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+        const found = await detector.detect(canvas);
+        if (found.length && found[0].rawValue) return found[0].rawValue;
+      } catch { /* fall through to pure-JS decoder */ }
+    }
+    // 2. 100% offline pure-JS ISO/IEC 18004 decoder fallback (works in every browser)
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    return QRDecoder.decodeImageData(imgData.data, canvas.width, canvas.height);
+  }
+
   const ZipBuilder = (() => {
     const crcTable = new Uint32Array(256);
     for (let n = 0; n < 256; n++) {
@@ -2569,16 +3455,12 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
         ctx.drawImage(img, 0, 0, size, size);
         URL.revokeObjectURL(url);
 
-        // 1. Independent native BarcodeDetector check when available
+        // 1. Full end-to-end QR decode check (native BarcodeDetector with pure-JS ISO 18004 fallback)
         let nativeMatch = null;
-        if ('BarcodeDetector' in window) {
-          try {
-            const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-            const found = await detector.detect(canvas);
-            if (found.length) nativeMatch = found[0].rawValue === validation.payload;
-            else nativeMatch = false;
-          } catch { nativeMatch = null; }
-        }
+        try {
+          const decodedText = await decodeQRFromCanvas(canvas);
+          nativeMatch = decodedText !== null ? (decodedText === validation.payload) : false;
+        } catch { nativeMatch = null; }
 
         // 2. Pure-JS pixel-sampling & RS ECC budget audit on rendered canvas
         const g = computeGeometry(qr.size);
@@ -3011,19 +3893,35 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
     openModal('camera-modal');
     out.textContent = 'Requesting camera access...';
     if (!navigator.mediaDevices?.getUserMedia) { out.textContent = 'Camera access unavailable in this browser.'; return; }
-    if (!('BarcodeDetector' in window)) { out.textContent = 'Live camera QR decoding uses the native BarcodeDetector API (supported in Chrome, Edge, Safari 17+).'; return; }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
       if (reqId !== cameraRequestId || $('camera-modal').classList.contains('hidden')) { stream.getTracks().forEach(t => t.stop()); return; }
       videoStream = stream; video.srcObject = stream; await video.play();
       out.textContent = 'Point camera at QR code...';
-      const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-      const tick = async () => {
+      const hasNative = 'BarcodeDetector' in window;
+      const detector = hasNative ? new window.BarcodeDetector({ formats: ['qr_code'] }) : null;
+      const scanCanvas = document.createElement('canvas');
+      let lastScanTs = 0;
+      const tick = async (ts) => {
         if (!videoStream || $('camera-modal').classList.contains('hidden')) return;
-        if (video.readyState >= video.HAVE_ENOUGH_DATA) {
+        if (video.readyState >= video.HAVE_ENOUGH_DATA && (!lastScanTs || ts - lastScanTs >= 140)) {
+          lastScanTs = ts;
           try {
-            const codes = await detector.detect(video);
-            if (codes.length) out.innerHTML = `<span style="color:var(--ok-text);font-weight:650">✓ Scanned:</span> ${escapeHtml(codes[0].rawValue)}`;
+            let decoded = null;
+            if (detector) {
+              const codes = await detector.detect(video);
+              if (codes.length) decoded = codes[0].rawValue;
+            }
+            if (!decoded && video.videoWidth > 0 && video.videoHeight > 0) {
+              const scale = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
+              scanCanvas.width = Math.round(video.videoWidth * scale);
+              scanCanvas.height = Math.round(video.videoHeight * scale);
+              const sctx = scanCanvas.getContext('2d', { willReadFrequently: true });
+              sctx.drawImage(video, 0, 0, scanCanvas.width, scanCanvas.height);
+              const frame = sctx.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
+              decoded = QRDecoder.decodeImageData(frame.data, scanCanvas.width, scanCanvas.height);
+            }
+            if (decoded) out.innerHTML = `<span style="color:var(--ok-text);font-weight:650">✓ Scanned:</span> ${escapeHtml(decoded)}`;
           } catch { /* ignore frame error */ }
         }
         requestAnimationFrame(tick);
@@ -3112,10 +4010,12 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
     try {
       const hash = window.location.hash || '';
       if (!hash.startsWith('#state=')) return false;
-      const encoded = hash.slice(7);
-      const parsed = JSON.parse(decodeBase64(decodeURIComponent(encoded)));
+      let encoded = decodeURIComponent(hash.slice(7)).replace(/-/g, '+').replace(/_/g, '/');
+      while (encoded.length % 4) encoded += '=';
+      const parsed = JSON.parse(decodeBase64(encoded));
       if (parsed && typeof parsed === 'object') {
         Object.assign(state, normalizeState(parsed));
+        try { history.replaceState(null, '', location.pathname + location.search); } catch {}
         return true;
       }
     } catch { /* ignore malformed hash */ }
@@ -3195,19 +4095,25 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
       if (e.key === 'Escape') { closeCameraModal(); closeModal('print-sheet-modal'); closeModal('reset-modal'); }
     });
 
-    // Shareable URL Hash
+    // Shareable URL Hash (copies compact diff link without mutating the address bar)
     on('btn-share-hash', 'click', async () => {
-      const shareObj = { ...state, logoDataUrl: null };
-      const encoded = encodeURIComponent(encodeBase64(JSON.stringify(shareObj)));
-      const shareUrl = `${location.href.split('#')[0]}#state=${encoded}`;
-      try { history.replaceState(null, '', `#state=${encoded}`); } catch { /* sandboxed iframe */ }
+      const diff = {};
+      Object.keys(DEFAULT_STATE).forEach(key => {
+        if (key === 'logoDataUrl' || key === 'logoIsSvg') return;
+        const cur = state[key], def = DEFAULT_STATE[key];
+        if (JSON.stringify(cur) !== JSON.stringify(def)) diff[key] = cur;
+      });
+      const baseUrl = location.href.split('#')[0];
+      const shareUrl = Object.keys(diff).length
+        ? `${baseUrl}#state=${encodeBase64(JSON.stringify(diff)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`
+        : baseUrl;
       let copied = false;
       try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(shareUrl); copied = true; } } catch {}
       if (!copied && document.execCommand) {
         const ta = document.createElement('textarea'); ta.value = shareUrl;
         document.body.appendChild(ta); ta.select(); copied = document.execCommand('copy'); ta.remove();
       }
-      showToast(copied ? 'Shareable preset link copied!' : 'URL hash updated.', 'success');
+      showToast(copied ? 'Share link copied to clipboard!' : 'Could not copy share link.', copied ? 'success' : 'error');
     });
 
     on('theme-toggle', 'click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
@@ -3224,28 +4130,44 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
       renderDynamicFields();
     }));
 
-    // Decode Existing QR Image Upload
+    // Decode Existing QR Image Upload (works offline in all browsers: native BarcodeDetector + pure-JS ISO 18004 fallback)
     on('btn-decode-image', 'click', () => $('decode-image-input').click());
     $('decode-image-input').addEventListener('change', async e => {
       const file = e.target.files[0]; if (!file) return;
-      if (!('BarcodeDetector' in window)) {
-        showToast('Image QR decoding requires Chrome, Edge, or Safari 17+ (BarcodeDetector API).', 'warning');
-        e.target.value = '';
-        return;
-      }
+      const objUrl = URL.createObjectURL(file);
       try {
-        const bitmap = await createImageBitmap(file);
-        const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-        const codes = await detector.detect(bitmap);
-        bitmap.close();
-        if (!codes.length) { showToast('No QR code detected in that image.', 'warning'); return; }
-        const decoded = codes[0].rawValue;
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error('Invalid image'));
+          el.src = objUrl;
+        });
+        const natW = img.naturalWidth || img.width || 800;
+        const natH = img.naturalHeight || img.height || 800;
+        const tryDecodeAt = async (maxDim) => {
+          const scale = Math.min(1, maxDim / Math.max(natW, natH));
+          const cw = Math.max(1, Math.round(natW * scale));
+          const ch = Math.max(1, Math.round(natH * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = cw; canvas.height = ch;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          return await decodeQRFromCanvas(canvas);
+        };
+        let decoded = await tryDecodeAt(1000);
+        if (!decoded && Math.max(natW, natH) > 1000) decoded = await tryDecodeAt(1800);
+        if (!decoded) { showToast('No QR code detected in that image.', 'warning'); return; }
         const isUrl = /^https?:\/\//i.test(decoded);
         applyLoadedState({ ...state, dataType: isUrl ? 'url' : 'raw', dataValues: isUrl ? { url: decoded } : { raw: decoded } });
         showToast('Decoded QR payload loaded into studio!', 'success');
       } catch {
         showToast('Could not decode image.', 'error');
-      } finally { e.target.value = ''; }
+      } finally {
+        URL.revokeObjectURL(objUrl);
+        e.target.value = '';
+      }
     });
 
     // Color Bindings
@@ -3569,11 +4491,32 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
     renderDynamicFields();
     lastCommittedSnapshot = JSON.stringify(state);
     updateUndoRedoButtons();
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
   });
+
+  // Brand home link: native "/" on http(s), clean reload on local file://
+  const brandHomeLink = document.getElementById('brand-home-link');
+  if (brandHomeLink) {
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      brandHomeLink.setAttribute('href', '/');
+    } else {
+      brandHomeLink.addEventListener('click', (e) => {
+        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+          e.preventDefault();
+          if (window.location.protocol === 'file:') {
+            window.location.href = window.location.pathname;
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      });
+    }
+  }
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+}
 </script>
 </body>
 </html>

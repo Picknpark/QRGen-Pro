@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#2563eb"/>
-  <g fill="#fff">
-    <path d="M88 88h128v128H88zM296 88h128v128H296zM88 296h128v128H88z"/>
-    <path fill="#2563eb" d="M120 120h64v64h-64zM328 120h64v64h-64zM120 328h64v64h-64z"/>
-    <path d="M280 280h48v48h-48zM344 280h80v48h-80zM280 344h48v80h-48zM360 360h64v64h-64z"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="qrpro-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#qrpro-bg)"/>
+  <path d="M10 10h13v4h-9v9h-4V10zm31 0h13v13h-4v-9h-9v-4zM10 41h4v9h9v4H10V41zm40-1h4v6h-4v-6zm-10 10h6v4h-6v-4z" fill="#FFFFFF"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M19 19h26v26H19V19zm4 4v18h18V23H23z" fill="#FFFFFF"/>
+  <rect x="27" y="27" width="10" height="10" fill="#FFFFFF"/>
+  <rect x="48" y="48" width="6" height="6" rx="0.6" fill="#06B6D4"/>
 </svg>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qr-pro-studio-v10';
+const CACHE_NAME = 'qr-pro-studio-v12';
 const CORE_ASSETS = [
   '/',
   '/index.html',
